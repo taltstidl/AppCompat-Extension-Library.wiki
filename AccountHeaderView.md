@@ -1,4 +1,8 @@
 This wiki hightlights the setup needed for using the `AccountHeaderView` and the customization options available. It is designed as a step by step guide with simple instructions. Depending on your previous setup you might choose to skip a step or two.
+Here are a few reasons for using this implementation:
+* Works seamlessly with the AppCompat Design Library's `NavigationView` so you have full access to its features and can easily switch to an official account header implementation as soon as Google releases it.
+* Includes a dropdown list of accounts (and optionally account addition and managment items) by hooking up to the internal `ListView` of the AppCompat Design Library's `NavigationView` in an almost magical way!
+* Automatically creates placeholder avatars with the name's initials when an image is not set to an `Account` (see Google's Gmail).
 
 #### 1. Create the header layout
 Create a new layout file called `account_header.xml` (if you haven't already) and put the following layout in it:
