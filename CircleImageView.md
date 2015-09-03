@@ -23,11 +23,15 @@ You can easily set a circular image on your `CircleImageView`. I addition to the
 In order to create circular images out of the original noncircular images the `RoundedBitmapDrawable` from the AppCompat Support Library is used. This assures optimal preformance because it is based on the methods described by Romain Guy in his [Android Recipe #1: Image with rounded corners](http://www.curious-creature.com/2012/12/11/android-recipe-1-image-with-rounded-corners/).
 
 #### 3. Set a placeholder
-In addition to circular images you can also set placeholder when a image is not available. A Placeholder is a colored circle with a letter or letters in the middle (as seen in Google's Gmail for example). The following methods are available for creating placeholders:
+In addition to circular images you can also set placeholder when a image is not available. A Placeholder is a colored circle with a letter, or letters, or an icon in the middle (as seen in Google's Gmail for example). The following methods are available for creating placeholders:
 * `setPlaceholder(String placeholderText)`: Set a placeholder with the specific text. This uses the default circle color set with `app:placeholderCircleColor`.
 * `setPlaceholder(String placeholderText, @ColorInt int circleColor)`: Set a placeholder with the specific text and circle color.
+* `setPlaceholder(int iconResId)`: Set a placeholder with the specific drawable resource. This uses the default circle color set with `app:placeholderCircleColor`.
+* `setPlaceholder(int iconResId, @ColorInt int circleColor)`: Set a placeholder with the specific drawable resource and circle color.
+* `setPlaceholder(Drawable icon)`: Set a placeholder with the specific drawable. This uses the default circle color set with `app:placeholderCircleColor`.
+* `setPlaceholder(Drawable icon, @ColorInt int circleColor)`: Set a placeholder with the specific drawable and circle color.
 
 Note: The `String placeholderText` doesn't automatically get filtered for the first letter. If you want to retrieve the first letter of a `String` converted to uppercase you can use the static `retrieveLetter(String text)` method of the `CircleImageView`.
 
 #### 4. Enjoy
-Congrats! You've made it through the wiki. If you have any issues, bugs or feature requests please open a new issue. Currently placeholders with images are planned, but not implemented.
+Congrats! You've made it through the wiki. If you have any issues, bugs or feature requests please open a new issue.
