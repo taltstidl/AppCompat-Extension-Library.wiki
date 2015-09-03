@@ -61,5 +61,24 @@ As you can see there are quite a few customization options available that allow 
 
 If you have labels enabled by setting the `app:fabMenuLabelStyle` attribute you'll also have to make sure to set the `android:contentDescription` attribute of all your child `FloatingActionButton`s (excluding the main button) to their proper values as they will be used for the label text. That's it!
 
-#### 3. Enjoy
+#### 3. Setup background dimming
+If you want the `FloatingActionMenu` to handle background dimming for you, you'll have to include a `View` in your layout for this:
+```xml
+<...Layout>
+    <!-- your content -->
+    <View
+        android:id="@+id/dimming_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    <!-- the floating action menu -->
+</...Layout>
+```
+Make sure that this view gets declared after the main content, but before the `FloatingActionMenu`. Check the [activity_sample.xml](https://github.com/TR4Android/AppCompat-Extension-Library/blob/master/app/src/main/res/layout/activity_sample.xml) if you're unsure where to place it.
+After that the only thing left to do, is to setup your `FloatingActionMenu` with this `View` in the `onCreate()` method of your activity:
+```java
+FloatingActionMenu floatingActionMenu = (FloatingActionMenu) findViewById(R.id.fab_menu);
+floatingActionMenu.setupWithDimmingView(findViewById(R.id.dimming_view), Color.parseColor("#99000000"));
+```
+
+#### 4. Enjoy
 Congrats! You've made it through the setup. If you have any issues, bugs or feature requests please open a new issue.
