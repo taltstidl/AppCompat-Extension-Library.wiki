@@ -9,16 +9,20 @@ The `CircleImageView` can be included in any layout just like any other `ImageVi
     android:scaleType="centerInside" />
 ```
 There are a few attributes you can change here:
+* `app:circleImageEnabled`: Whether circular images should be created. This can be useful if you want to use placeholders, but don't want circular images. Defaults to `true`. 
 * `app:placeholderCircleColor`: The default circle color used when no specific color is set. Defaults to `?attr/colorAccent`.
 * `app:placeholderTextSize`: The text size for the placeholder letters. Defaults to `24sp`.
 * `app:placeholderTextColor`: The text color for the placeholder letters. Defaults to `?android:attr/textColorPrimaryInverse`.
+* `app:placeholderIconSize`: The size for the placeholder icon. Defaults to `24dp`.
 
 #### 2. Set a circular image
-You can easily set a circular image on your `CircleImageView`. I addition to the default methods available for setting an image on a normal `ImageView` the following are available to create circular images:
-* `setCircleImageBitmap(Bitmap bitmap)`
-* `setCircleImageResource(int resId)`
-* `setCircleImageDrawable(Drawable drawable)`
-* `setCircleImageURI(Uri uri)`
+You can easily set a circular image on your `CircleImageView`. Just use one of the default methods available for setting an image on a normal `ImageView` to create circular images:
+* `setImageBitmap(Bitmap bitmap)`
+* `setImageResource(int resId)`
+* `setImageDrawable(Drawable drawable)`
+* `setImageURI(Uri uri)`
+
+You can toggle between normal display and circular display by using the `setCircleImageEnabled(boolean enabled)` method, or by using `app:circleImageEnabled`. If enabled the `CircleImageView` will create circular images, if disabled it will use the default `ImageView` implementation.
 
 In order to create circular images out of the original noncircular images the `RoundedBitmapDrawable` from the AppCompat Support Library is used. This assures optimal preformance because it is based on the methods described by Romain Guy in his [Android Recipe #1: Image with rounded corners](http://www.curious-creature.com/2012/12/11/android-recipe-1-image-with-rounded-corners/).
 
