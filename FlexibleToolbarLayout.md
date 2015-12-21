@@ -44,7 +44,7 @@ The following attributes are available to customize the look and feel of the com
 * `app:title`, `app:subtitle` and `app:icon`: The title text, subtitle text or icon to use.
 * `app:titleCollapsedTextAppearance`, `app:subtitleCollapsedTextAppearance` and `app:iconCollapsedSize`: The appearance when in collapsed state. The text appearance customization can be done via a custom `TextAppearance` while the icon customization is limited to its size.  
 Defaults to `TextAppearance.Design.FlexibleToolbarLayout.CollapsedTitle` (see [here]()) for the title, `TextAppearance.Design.FlexibleToolbarLayout.Subtitle` (see [here]()) for the subtitle and `40dp` for the (square) icon.
-* `app:titleExpandedTextAppearance`, `app:subtitleExpandedTextAppearance` and `app:iconExpandedSize`: The title's `TextAppearance` when in expanded state. The text appearance customization can be done via a custom `TextAppearance` while the icon customization is limited to its size.  
+* `app:titleExpandedTextAppearance`, `app:subtitleExpandedTextAppearance` and `app:iconExpandedSize`: The appearance when in expanded state. The text appearance customization can be done via a custom `TextAppearance` while the icon customization is limited to its size.  
 Defaults to `TextAppearance.Design.FlexibleToolbarLayout.ExpandedTitle` (see [here]()) for the title, `TextAppearance.Design.FlexibleToolbarLayout.Subtitle` (see [here]()) for the subtitle and `56dp` for the (square) icon.
 
 The following attributes are available to customize the scrim colors of the component:
