@@ -16,7 +16,26 @@ In order for your picker dialogs to be correctly styled on all Android versions 
     <item name="numbersBackgroundColor">#ffeeeeee</item>
 </style>
 ```
-This is also the place where you apply all the custom style attributes available.
+This is also the place where you apply all the custom style attributes available. Both the `AppCompatDatePickerDialog` and the `AppCompatTimePickerDialog` can be styled using the following attributes:
+* `colorAccent`: The overall accent color applied to the dialog (used e.g. for header, activated states and buttons).
+* `headerBackground`: The background color of the dialog header. Defaults to `?attr/colorAccent`.
+* `headerTextColor`: The text color of the dialog header. Defaults to `?android:attr/textColorSecondary` when not selected, and `?android:attr/textColorPrimary` when selected.
+
+In addition to those, the `AppCompatDatePickerDialog` can use the following attributes:
+* `firstDayOfWeek`: The weekday that represents the first day of a week. Default depends on locale.
+* `minDate`: The minimum date shown. Defaults to `January 1st, 1900`.
+* `maxDate`: The maximum date shown. Defaults to `December 31st, 2100`.
+* `monthTextAppearance`: The text appearance of the month title.
+* `weekDayTextAppearance`: The text appearance of the week days.
+* `dateTextAppearance`: The text appearance of the days. Needs to contain a selected state!
+* `daySelectorColor`: The background circle color of a day when it is selected. Defaults to `?attr/colorAccent`.
+* `dayHighlightColor`: The background circle color of a day when it is pressed. Defaults to `?attr/colorControlHighlight`.
+
+And the `AppCompatTimePickerDialog` has the following additional attributes:
+* `numbersTextColor`: The text color of the outer numbers. Needs to contain a selected state!
+* `numbersInnerTextColor`: The text color of the inner numbers (only used in 24-hour mode). Needs to contain a selected state!
+* `numbersSelectorColor`: The background circle color of a number when it is selected. Defaults to `?attr/colorAccent`.
+* `numbersBackgroundColor`: The background color of the large clock circle.
 
 Then reference those newly created styles in your application theme, so they get properly applied when you create a new picker dialog (don't use the `android:` prefix here, as those attributes are not available on all API levels):
 ```xml
@@ -32,7 +51,7 @@ Then reference those newly created styles in your application theme, so they get
 #### 2. Create a picker dialog
 After your theme is setup you're good to go. Creating and showing the picker dialogs is done in much the same way as it is done with the stock picker dialogs. Most of you should only need to replace `DatePickerDialog` with `AppCompatDatePickerDialog` and `TimePickerDialog` with `AppCompatTimePickerDialog`, as well as replacing `DatePicker` with `AppCompatDatePicker` and `TimePicker` with `AppCompatTimePicker` in your listener callbacks.
 
-Here's how you would create a new `DialogFragment` with an `AppCompatDatePickerDialog` and display it to the user:
+For reference, here's how you would create a new `DialogFragment` with an `AppCompatDatePickerDialog` and display it to the user:
 ```java
 public static class DatePickerFragment extends DialogFragment implements AppCompatDatePickerDialog.OnDateSetListener {
 
@@ -59,7 +78,7 @@ public void showDatePicker() {
     datePicker.show(getSupportFragmentManager(), "datePicker");
 }
 ```
-Here's how you would create a new `DialogFragment` with an `AppCompatTimePickerDialog` and display it to the user:
+And here's how you would create a new `DialogFragment` with an `AppCompatTimePickerDialog` and display it to the user:
 ```java
 public static class TimePickerFragment extends DialogFragment implements AppCompatTimePickerDialog.OnTimeSetListener {
 
