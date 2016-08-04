@@ -61,7 +61,24 @@ As you can see there are quite a few customization options available that allow 
 
 If you have labels enabled by setting the `app:fabMenuLabelStyle` attribute you'll also have to make sure to set the `android:contentDescription` attribute of all your child `FloatingActionButton`s (excluding the main button) to their proper values as they will be used for the label text. That's it!
 
-#### 3. Setup background dimming
+#### 3. Style your labels
+Starting with version `0.4.0` of the library there are additional options available for styling the labels. If you're happy with one of the default styles (`label_style_dark` or `label_style_light`) skip this section, otherwise read on. 
+
+First off, you'll need to add a new style to your `styles.xml` file (the attributes of the label style are pretty much self-explanatory):
+```xml
+<style name="label_style">
+    <item name="android:textColor">#ffffff</item>
+    <item name="labelBackgroundColor">#2196f3</item>
+    <item name="labelRippleColor">#1976d2</item>
+    <item name="labelCornerRadius">2dp</item>
+    <item name="labelElevation">6dp</item>
+    <item name="labelPaddingHorizontal">16dp</item>
+    <item name="labelPaddingVertical">4dp</item>
+</style>
+```
+Then you'll need to apply your custom label style by using `app:fabMenulabelStyle="@style/label_style"` on your `FloatingActionMenu` (see *2. Setup your layout* above). That's all you need to do to have full control over the look and feel of the `FloatingActionMenu` labels.
+
+#### 4. Setup background dimming
 If you want the `FloatingActionMenu` to handle background dimming for you, you'll have to include a `View` in your layout for this:
 ```xml
 <...Layout>
@@ -80,5 +97,5 @@ FloatingActionMenu floatingActionMenu = (FloatingActionMenu) findViewById(R.id.f
 floatingActionMenu.setupWithDimmingView(findViewById(R.id.dimming_view), Color.parseColor("#99000000"));
 ```
 
-#### 4. Enjoy
+#### 5. Enjoy
 Congrats! You've made it through the setup. If you have any issues, bugs or feature requests please open a new issue.
